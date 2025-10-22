@@ -1,0 +1,342 @@
+{% load static %}
+<section class="antialiased text-black/70 font-[Inter]">
+  <header
+    class="sticky top-0 z-50 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75"
+    data-aos="fade-down"
+    data-aos-duration="700"
+  >
+    <div class="mx-auto max-w-7xl px-4 px-2 sm:px-0">
+      <div class="flex h-20 items-center justify-between">
+        <!-- Left: Logo -->
+        <a href="{% url 'silkcity:home' %}" class="inline-flex items-center gap-2">
+          <img
+            src="{% static 'assets/header/logo.png' %}"
+            alt="logo"
+            class="h-[60px] w-auto"
+          />
+        </a>
+
+        <!-- Middle: Desktop Nav (>=1024px) -->
+        <nav
+          class="hidden lg:flex items-center justify-center gap-2 font-medium text-[20px] font-[Roboto]"
+        >
+          <a
+            href="{% url 'silkcity:home' %}"
+            class="text-black hover:bg-black/5 rounded-lg px-3 py-2 transition {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="hover:text-black text-[#475467] transition hover:bg-black/5 rounded-lg px-3 py-2"
+            >About Us
+          </a>
+
+          <!-- Services dropdown (desktop) -->
+          <div class="relative group">
+            <button
+              type="button"
+              class="inline-flex items-center gap-1 hover:text-black text-[#475467] transition hover:bg-black/5 rounded-lg px-3 py-2"
+            >
+              <span>Industries & Products</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="h-4 w-4"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.172l3.71-2.94a.75.75 0 1 1 .94 1.16l-4.25 3.37a.75.75 0 0 1-.94 0l-4.25-3.37a.75.75 0 0 1 .02-1.16z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <ul
+              class="invisible border border-[#0000001A] opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 mt-3 min-w-[400px] bg-white shadow-lg p-2"
+            >
+              <li>
+                <a
+                  href="#adhesives"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Adhesives & Foams
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#cables"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Cables</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#ceramics"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Ceramics
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#cosmetics"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Detergent & Cosmetics
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#food"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Food & Beverage
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#glass"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Glass
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#ink"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Ink
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#paints"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Paints
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#plastics"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Plastics & Packaging
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#tires"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >Tires
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#fibc"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                  >FIBC
+                </a>
+              </li>
+              <li>
+                <a
+                  href="{% url 'silkcity:products' %}"
+                  class="block rounded-lg px-3 py-2 hover:bg-black/5 font-bold text-[#2A7B9B]"
+                  >All Products
+                </a>
+              </li>
+            </ul>
+          </div>
+          <a
+            href="{% url 'silkcity:career' %}"
+            class="hover:text-black text-[#475467] transition hover:bg-black/5 rounded-lg px-3 py-2 {% if request.resolver_match.url_name == 'career' %}active{% endif %}"
+            >Career</a
+          >
+          <a
+            href="#contact"
+            class="hover:text-black text-[#475467] transition hover:bg-black/5 rounded-lg px-3 py-2"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- Right: Actions -->
+        <div class="hidden lg:flex items-center gap-3">
+          <div class="flex items-center">
+            <form action="{% url 'silkcity:products' %}" method="get">
+              <button type="submit">
+                <img
+                  src="{% static 'assets/header/search.png' %}"
+                  alt=""
+                  class="h-4 w-4 absolute bottom-7"
+                />
+              </button>
+              <input
+                type="text"
+                name="search"
+                class="mt-2 w-full font-[Inter] pl-6 pr-2 py-2 bg-transparent border-b border-[#00000033] text-black font-[Aileron] text-[12px] outline-none focus:border-[#000000] min-w-[200px]"
+                placeholder="Search by Product or CAS"
+              />
+            </form>
+          </div>
+        </div>
+        
+        <!-- Mobile/Tablet (<1024px): icons + hamburger -->
+        <div class="flex lg:hidden items-center gap-2">
+          <button
+            id="mobileMenuButton"
+            class="inline-flex items-center justify-center h-10 w-10 hover:border-black/30 transition text-black bg-[#00000010] mr-3"
+            aria-controls="mobileMenu"
+            aria-expanded="false"
+            aria-label="Toggle menu"
+          >
+            <svg
+              id="iconHamburger"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="h-5 w-5"
+            >
+              <path
+                d="M3.75 6.75h16.5v1.5H3.75v-1.5zm0 4.5h16.5v1.5H3.75v-1.5zm0 4.5h16.5v1.5H3.75v-1.5z"
+              />
+            </svg>
+            <svg
+              id="iconClose"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="h-5 w-5 hidden"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M6.225 4.811a.75.75 0 0 1 1.06 0L12 9.525l4.715-4.714a.75.75 0 1 1 1.06 1.06L13.06 10.586l4.714 4.715a.75.75 0 1 1-1.06 1.06L12 11.646l-4.715 4.715a.75.75 0 1 1-1.06-1.06l4.714-4.715-4.714-4.715a.75.75 0 0 1 0-1.06z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Panel -->
+    <div
+      id="mobileMenu"
+      class="lg:hidden collapsible"
+      aria-hidden="true"
+      style="max-height: 0"
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 space-y-2">
+        <a
+          href="{% url 'silkcity:home' %}"
+          class="block px-3 py-2 text-base font-semibold {% if request.resolver_match.url_name == 'home' %}bg-black/5 text-black{% else %}hover:bg-black/5{% endif %}"
+          >Home</a
+        >
+        <a
+          href="#about"
+          class="block px-3 py-2 text-base hover:bg-black/5 transition"
+          >About Us</a
+        >
+
+        <!-- Services (mobile accordion) -->
+        <div class="border-black/5">
+          <button
+            type="button"
+            class="w-full flex items-center justify-between px-3 py-2 hover:bg-black/5 transition"
+            data-accordion-button
+          >
+            <span>Industries & Products</span>
+            <svg
+              class="h-4 w-4 transition-transform"
+              data-accordion-chevron
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.172l3.71-2.94a.75.75 0 1 1 .94 1.16l-4.25 3.37a.75.75 0 0 1-.94 0l-4.25-3.37a.75.75 0 0 1 .02-1.16z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+          <ul
+            class="collapsible pl-2"
+            aria-hidden="true"
+            data-accordion-panel
+          >
+            <li>
+              <a
+                href="#adhesives"
+                class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                >Adhesives & Foams
+              </a>
+            </li>
+            <li>
+              <a
+                href="#cables"
+                class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                >Cables</a
+              >
+            </li>
+            <li>
+              <a
+                href="#ceramics"
+                class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                >Ceramics
+              </a>
+            </li>
+            <li>
+              <a
+                href="#cosmetics"
+                class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                >Detergent & Cosmetics
+              </a>
+            </li>
+            <li>
+              <a
+                href="#food"
+                class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                >Food & Beverage
+              </a>
+            </li>
+            <li>
+              <a
+                href="#glass"
+                class="block rounded-lg px-3 py-2 hover:bg-black/5"
+                >Glass
+              </a>
+            </li>
+            <li>
+              <a
+                href="{% url 'silkcity:products' %}"
+                class="block rounded-lg px-3 py-2 hover:bg-black/5 font-bold text-[#2A7B9B]"
+                >All Products
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a
+          href="{% url 'silkcity:career' %}"
+          class="block px-3 py-2 text-base hover:bg-black/5 transition"
+          >Career</a
+        >
+        <a
+          href="#contact"
+          class="block px-3 py-2 text-base hover:bg-black/5 transition"
+          >Contact Us</a
+        >
+
+        <div class="flex items-center">
+          <form action="{% url 'silkcity:products' %}" method="get" class="w-full">
+            <button type="submit">
+              <img
+                src="{% static 'assets/header/search.png' %}"
+                alt=""
+                class="h-4 w-4 absolute bottom-7"
+              />
+            </button>
+            <input
+              type="text"
+              name="search"
+              class="mt-2 w-full font-[Inter] pl-6 pr-2 py-2 bg-transparent border-b border-[#00000033] text-black font-[Aileron] text-[12px] outline-none focus:border-[#000000] min-w-[200px]"
+              placeholder="Search by Product or CAS"
+            />
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+</section>

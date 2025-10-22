@@ -1,0 +1,189 @@
+{% load static %}
+<footer
+  class="mt-0"
+  aria-labelledby="footer-title"
+  data-aos="fade-up"
+  data-aos-duration="700"
+>
+  <div
+    class="bg-[url('{% static 'assets/footer/bg.png' %}')] bg-cover bg-center pt-12 px-4 sm:px-6 lg:px-8 text-white"
+  >
+    <div class="mx-auto max-w-9xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-16">
+        <!-- Col 1: Logo + Description -->
+        <div class="py-8 px-3">
+          <a href="{% url 'silkcity:home' %}" class="inline-flex items-start gap-2 mb-4">
+            <img
+              src="{% static 'assets/header/logo.png' %}"
+              alt="logo"
+              class="h-[60px] w-auto"
+            />
+          </a>
+
+          <p
+            class="mt-2 text-sm text-[#fff] font-[lato] font-[18px] leading-[160%] font-light"
+          >
+            Since 2012, Silk City Associates supplies quality raw materials
+            from Asia & Europe for glass, ceramics, paints, cables,
+            adhesives, and foams backed by strict quality control and
+            competitive pricing.
+          </p>
+        </div>
+
+        <!-- Col 2: Address & Email -->
+        <div class="border-[#fff]/30 lg:border-l border-[#fff]/30">
+          <div class="border-b border-[#fff]/30 pb-10">
+            <div class="flex hover:bg-[#fff]/10 mx-5 py-10 transition">
+              <div class="pl-8">
+                <img src="{% static 'assets/footer/pin.png' %}" alt="" />
+              </div>
+              <div class="px-5">
+                <div class="">
+                  <h3
+                    class="mb-3 font-light sm:text-[16px] text-[16px] text-white font-semibold font-[Inter]"
+                  >
+                    Address
+                  </h3>
+                  <p
+                    class="mt-4 text-[13px] text-[#fff] font-[Inter] leading-[200%] font-light"
+                  >
+                    Apt 3/A, House 287, Road 19C <br />
+                    Mohakhali DOHS, Dhaka-1206, <br />
+                    Bangladesh
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="my-10">
+            <div class="flex hover:bg-[#fff]/10 mx-5 py-10 transition">
+              <div class="pl-8">
+                <img src="{% static 'assets/footer/email.png' %}" alt="" />
+              </div>
+              <div class="px-5">
+                <div class="">
+                  <h3
+                    class="mb-3 font-light sm:text-[16px] text-[16px] text-white font-semibold font-[Inter]"
+                  >
+                    Email
+                  </h3>
+                  <p
+                    class="mt-4 text-[13px] text-[#fff] font-[Inter] leading-[200%] font-light"
+                  >
+                    info@silkcitybd.com
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3: Phone & Hours -->
+        <div class="border-[#fff]/30 lg:border-l border-[#fff]/30">
+          <div class="border-b border-[#fff]/30 pb-10">
+            <div class="flex hover:bg-[#fff]/10 mx-5 pt-10 pb-5 transition">
+              <div class="pl-8">
+                <img src="{% static 'assets/footer/call.png' %}" alt="" />
+              </div>
+              <div class="px-5">
+                <div class="">
+                  <h3
+                    class="mb-3 font-light sm:text-[16px] text-[16px] text-white font-semibold font-[Inter]"
+                  >
+                    Phone Number
+                  </h3>
+                  <p
+                    class="mt-4 text-[13px] text-[#fff] font-[Inter] leading-[200%] font-light"
+                  >
+                    +88 02 48811049
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex hover:bg-[#fff]/10 mx-5 py-5 transition">
+              <div class="pl-8">
+                <img src="{% static 'assets/footer/whatsapp.png' %}" alt="" />
+              </div>
+              <div class="px-5">
+                <div class="">
+                  <p
+                    class="mt-4 text-[13px] text-[#fff] font-[Inter] leading-[200%] font-light"
+                  >
+                    +88 01318-321614
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="my-10">
+            <div class="flex hover:bg-[#fff]/10 mx-5 py-10 transition">
+              <div class="pl-8">
+                <img src="{% static 'assets/footer/clock.png' %}" alt="" />
+              </div>
+              <div class="px-5">
+                <div class="">
+                  <h3
+                    class="mb-3 font-light sm:text-[16px] text-[16px] text-white font-semibold font-[Inter]"
+                  >
+                    Opening Hours
+                  </h3>
+                  <p
+                    class="mt-4 text-[13px] text-[#fff] font-[Inter] leading-[200%] font-light"
+                  >
+                    Sat - Thu 9:00 am to 6:00 pm <br />
+                    Fri - Holiday
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 4: Quick Links -->
+        <div class="border-[#C5A572]/40 p-8">
+          <h3
+            class="mb-3 font-light sm:text-[28px] text-[24px] text-white font-semibold font-[Raleway] mb-4"
+          >
+            Quick links
+          </h3>
+          <ul
+            class="text-[#fff] font-[Inter] font-medium text-[20px] leading-[160%] space-y-4"
+          >
+            <li>
+              <a
+                href="{% url 'silkcity:products' %}"
+                class="inline-block transition hover:text-[#ffffff]/30 hover:translate-x-0.5"
+                >Products
+              </a>
+            </li>
+            <li>
+              <a
+                href="{% url 'silkcity:career' %}"
+                class="inline-block transition hover:text-[#ffffff]/30 hover:translate-x-0.5"
+                >Career</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="inline-block transition hover:text-[#ffffff]/30 hover:translate-x-0.5"
+                >Terms & Conditions</a
+              >
+            </li>
+            <li>
+              <a
+                href="#about"
+                class="inline-block transition hover:text-[#ffffff]/30 hover:translate-x-0.5"
+                >About Us</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <hr class="mt-10 border-t border-[#fff]/40" />
+      <div class="text-center text-[#fff] font-thin py-5">
+        Copyright © 2025 silk city associates
+      </div>
+    </div>
+  </div>
+</footer>

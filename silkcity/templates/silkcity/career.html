@@ -1,0 +1,204 @@
+{% extends 'silkcity/base.html' %}
+{% load static %}
+
+{% block title %}Career | Silk City Associates{% endblock %}
+
+{% block content %}
+<!-- Future Opportunities -->
+<section class="relative py-16">
+  <!-- Background Images -->
+  <div
+    class="absolute top-0 left-0 w-[10%] h-[255px] bg-cover bg-no-repeat"
+    style="background-image: url('{% static 'assets/career/bg1.png' %}')"
+  ></div>
+  <div
+    class="absolute top-0 right-0 w-[10%] h-[255px] bg-cover bg-no-repeat"
+    style="background-image: url('{% static 'assets/career/bg2.png' %}')"
+  ></div>
+
+  <!-- Container -->
+  <div class="container mx-auto px-4">
+    <!-- Title -->
+    <h2
+      class="text-center text-[#004B22] font-[Times New Roman] font-bold text-[56px] sm:text-[48px] md:text-[56px] lg:text-[70px]"
+    >
+      Future Opportunities: Get In Touch
+    </h2>
+
+    <!-- Form -->
+    <div class="bg-[#F3F3F3] p-8 mt-10 shadow-lg">
+      <form action="{% url 'silkcity:career' %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Row 1: Name and Email -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="col-span-1">
+            <label
+              for="name"
+              class="block text-lg font-semibold text-[#4E4E4E]"
+              >Name</label
+            >
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="w-full p-3 bg-white border-0 focus:ring-2 focus:ring-[#004B22]"
+              required
+            />
+          </div>
+
+          <div class="col-span-1">
+            <label
+              for="email"
+              class="block text-lg font-semibold text-[#4E4E4E]"
+              >Email Address</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="w-full p-3 bg-white border-0 focus:ring-2 focus:ring-[#004B22]"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Row 2: Phone and Area(s) of Interest -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="col-span-1">
+            <label
+              for="phone"
+              class="block text-lg font-semibold text-[#4E4E4E]"
+              >Phone</label
+            >
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="w-full p-3 bg-white border-0 focus:ring-2 focus:ring-[#004B22]"
+              required
+            />
+          </div>
+
+          <div class="col-span-1">
+            <label
+              for="interest"
+              class="block text-lg font-semibold text-[#4E4E4E]"
+              >Area(s) of Interest</label
+            >
+            <input
+              type="text"
+              id="interest"
+              name="interest"
+              class="w-full p-3 bg-white border-0 focus:ring-2 focus:ring-[#004B22]"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Row 3: File Upload -->
+        <div class="mb-6">
+          <label
+            for="resume"
+            class="block text-lg font-semibold text-[#4E4E4E]"
+            >Upload Your Resume</label
+          >
+          <div
+            class="relative w-full py-12 bg-[#F0F0F0] border-2 border border-[transparent] bg-white flex items-center justify-center cursor-pointer"
+          >
+            <input
+              type="file"
+              id="resume"
+              name="resume"
+              class="absolute inset-0 opacity-0 cursor-pointer"
+              accept=".pdf,.doc,.docx"
+              required
+            />
+            <div class="text-center pointer-events-none">
+              <img
+                src="{% static 'assets/career/up.png' %}"
+                alt=""
+                class="mx-auto text-center"
+              />
+              <p class="text-[#000000] mt-3 text-[28px]">
+                Upload Your Resume
+              </p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 mt-2">Accepted formats: PDF, DOC, DOCX</p>
+        </div>
+
+        <!-- Tell us About Yourself -->
+        <div class="mb-6">
+          <label
+            for="about"
+            class="block text-lg font-semibold text-[#4E4E4E]"
+            >Tell us About Yourself</label
+          >
+          <textarea
+            id="about"
+            name="about"
+            class="w-full p-3 bg-white border-0 focus:ring-2 focus:ring-[#004B22]"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Checkbox Consent -->
+        <div class="mb-6 space-y-4">
+          <div class="flex items-center">
+            <input
+              type="checkbox"
+              id="accuracy"
+              name="accuracy_consent"
+              class="h-5 w-5 mr-3 text-[#004B22] rounded border-[#4E4E4E]"
+              required
+            />
+            <label for="accuracy" class="text-[#4E4E4E]">
+              I agree that the information I have provided is accurate and
+              true to the best of my knowledge.
+            </label>
+          </div>
+
+          <div class="flex items-center">
+            <input
+              type="checkbox"
+              id="consent"
+              name="data_consent"
+              class="h-5 w-5 mr-3 text-[#004B22] rounded border-[#4E4E4E]"
+              required
+            />
+            <label for="consent" class="text-[#4E4E4E]">
+              I consent to the collection of my personal data for
+              recruitment purposes.
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="">
+          <button
+            type="submit"
+            class="btn-gradiant py-3 px-12 text-white font-semibold"
+          >
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Display filename when file is selected
+  document.getElementById('resume').addEventListener('change', function(e) {
+    const fileName = e.target.files[0]?.name;
+    if (fileName) {
+      const label = e.target.parentElement.querySelector('p');
+      label.textContent = fileName;
+    }
+  });
+</script>
+{% endblock %}

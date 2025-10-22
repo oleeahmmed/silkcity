@@ -1,0 +1,424 @@
+{% extends 'silkcity/base.html' %}
+{% load static %}
+
+{% block title %}Silk City Associates{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<section
+  class="relative w-full h-[400px] sm:h-[600px] md:h-[1000px] bg-cover bg-center"
+  style="background-image: url('{% static 'assets/banner/bg.png' %}')"
+>
+  <div
+    class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-banner"
+  >
+    <div class="text-banner">
+      <div class="banner-h flex">
+        <h2
+          class="text-[30px] lg:text-[86px] md:text-[60px] sm:text-[40px] font-['times-new-roman'] font-normal text-center capitalize leading-none xl:text-nowrap"
+        >
+          We Provide | &nbsp;
+          <h2
+            class="text-[30px] lg:text-[86px] md:text-[60px] sm:text-[40px] font-['times-new-roman'] font-normal text-center capitalize leading-none text-wrap"
+            id="animated-text"
+          >
+            Industrial Chemicals
+          </h2>
+        </h2>
+      </div>
+    </div>
+  </div>
+  <div
+    class="absolute bottom-[-40px] right-0 w-full max-w-[1675px] p-4 text-white sm:text-[28px] text-[14px] font-normal bg-[url('{% static 'assets/banner/content-bg.png' %}')] bg-no-repeat bg-cover bg-right md:bg-center flex items-center"
+  >
+    <p class="max-w-[1675px] lg:pl-20">
+      We manage complex supply chains to move quality raw materials to
+      multiple industries, from where they are produced to where they are
+      needed, reliably and efficiently. With our vast network of suppliers,
+      and customer centric approach, our aim is to be your long term partner
+      for every industrial need.
+    </p>
+  </div>
+</section>
+
+<!-- Industries Section -->
+<section class="py-16 mt-20">
+  <h2
+    class="text-center text-[#004B22] font-['times-new-roman'] text-[56px] font-bold"
+  >
+    Industries We Serve
+  </h2>
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+      {% for industry in industries %}
+      <div class="relative group">
+        <a href="#" class="block">
+          <img
+            src="{{ industry.image.url }}"
+            alt="{{ industry.name }}"
+            class="w-full h-auto object-cover"
+          />
+          <div
+            class="w-full flex items-center justify-between transition-all cartText"
+          >
+            <p>{{ industry.name }}</p>
+            <img
+              src="{% static 'assets/industries/arrow.png' %}"
+              alt=""
+              class="ml-2 h-3 w-10"
+            />
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Section -->
+<section class="py-16 mt-8">
+  <h2
+    class="text-center text-[#004B22] font-['times-new-roman'] text-[56px] font-bold"
+  >
+    Why Choose us
+  </h2>
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+      <!-- Card 1: Competitive Pricing -->
+      <div
+        class="relative group border border-[#00000033] bg-[#FBFBFB] p-6 flex flex-col items-center text-center transition-all duration-300 choose-us-card"
+      >
+        <div class="w-16 h-16 mb-4 group-hover:hidden mt-10">
+          <img
+            src="{% static 'assets/choose/01.png' %}"
+            alt="Competitive Pricing Icon"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="w-16 h-16 mb-4 hidden group-hover:block mt-10">
+          <img
+            src="{% static 'assets/choose/01_hover.png' %}"
+            alt="Competitive Pricing Hover Icon"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <h3
+          class="uppercase text-[28px] font-['Roboto'] font-bold text-[#004B22] mb-4 gradiant-text group-hover:hidden"
+        >
+          Competitive Pricing
+        </h3>
+        <h3
+          class="uppercase text-[28px] font-['Roboto'] font-bold text-[#004B22] mb-4 text-white group-hover:block hidden"
+        >
+          Competitive Pricing
+        </h3>
+        <p
+          class="text-[#4E4E4E] font-medium text-[18px] group-hover:text-white transition-all duration-300"
+        >
+          By streamlining processes and leveraging strong supplier
+          relationships, we deliver cost-effective solutions while
+          maintaining superior quality. Value and excellence go hand in
+          hand.
+        </p>
+      </div>
+
+      <!-- Card 2: Fast Delivery -->
+      <div
+        class="relative group border border-[#00000033] bg-[#FBFBFB] p-6 flex flex-col items-center text-center transition-all duration-300 choose-us-card"
+      >
+        <div class="w-16 h-16 mb-4 group-hover:hidden mt-10">
+          <img
+            src="{% static 'assets/choose/02.png' %}"
+            alt="Fast Delivery Icon"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="w-16 h-16 mb-4 hidden group-hover:block mt-10">
+          <img
+            src="{% static 'assets/choose/02_hover.png' %}"
+            alt="Fast Delivery Hover Icon"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <h3
+          class="uppercase text-[28px] font-['Roboto'] font-bold text-[#004B22] mb-4 gradiant-text group-hover:hidden"
+        >
+          Fast Delivery
+        </h3>
+        <h3
+          class="uppercase text-[28px] font-['Roboto'] font-bold text-[#004B22] mb-4 text-white group-hover:block hidden"
+        >
+          Fast Delivery
+        </h3>
+        <p
+          class="text-[#4E4E4E] font-medium text-[18px] group-hover:text-white transition-all duration-300"
+        >
+          We understand the urgency of time-sensitive projects, which is why
+          we ensure timely delivery without compromising on quality.
+        </p>
+      </div>
+
+      <!-- Card 3: Quality Assurance -->
+      <div
+        class="relative group border border-[#00000033] bg-[#FBFBFB] p-6 flex flex-col items-center text-center transition-all duration-300 choose-us-card"
+      >
+        <div class="w-16 h-16 mb-4 group-hover:hidden mt-10">
+          <img
+            src="{% static 'assets/choose/03.png' %}"
+            alt="Quality Assurance Icon"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="w-16 h-16 mb-4 hidden group-hover:block mt-10">
+          <img
+            src="{% static 'assets/choose/03_hover.png' %}"
+            alt="Quality Assurance Hover Icon"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <h3
+          class="uppercase text-[28px] font-['Roboto'] font-bold text-[#004B22] mb-4 gradiant-text group-hover:hidden"
+        >
+          Quality Assurance
+        </h3>
+        <h3
+          class="uppercase text-[28px] font-['Roboto'] font-bold text-[#004B22] mb-4 text-white group-hover:block hidden"
+        >
+          Quality Assurance
+        </h3>
+        <p
+          class="text-[#4E4E4E] font-medium text-[18px] group-hover:text-white transition-all duration-300"
+        >
+          Our team ensures all products meet the highest standards through
+          meticulous quality control processes.
+        </p>
+      </div>
+
+      <!-- Card 4: Expert Support -->
+      <div
+        class="relative group border border-[#00000033] bg-[#FBFBFB] p-6 flex flex-col items-center text-center transition-all duration-300 choose-us-card"
+      >
+        <div class="w-16 h-16 mb-4 group-hover:hidden mt-10">
+          <img
+            src="{% static 'assets/choose/04.png' %}"
+            alt="Expert Support Icon"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="w-16 h-16 mb-4 hidden group-hover:block mt-10">
+          <img
+            src="{% static 'assets/choose/04_hover.png' %}"
+            alt="Expert Support Hover Icon"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <h3
+          class="uppercase text-[28px] font-['Roboto'] font-bold text-[#004B22] mb-4 gradiant-text group-hover:hidden"
+        >
+          Expert Support
+        </h3>
+        <h3
+          class="uppercase text-[28px] font-['Roboto'] font-bold text-[#004B22] mb-4 text-white group-hover:block hidden"
+        >
+          Expert Support
+        </h3>
+        <p
+          class="text-[#4E4E4E] font-medium text-[18px] group-hover:text-white transition-all duration-300"
+        >
+          Our knowledgeable team is available to offer assistance, ensuring
+          your needs are met efficiently and effectively.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="py-16">
+  <h2
+    class="text-center text-[#004B22] font-['times-new-roman'] text-[56px] font-bold"
+  >
+    Featured Products
+  </h2>
+
+  <div class="container mx-auto px-4">
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-12"
+    >
+      {% for product in featured_products %}
+      <div class="relative">
+        <div
+          class="card group border border-[#00000033] bg-[#FBFBFB]overflow-hidden transition-all duration-300 hover:gradian hover:p-0"
+        >
+          <div
+            class="card__content relative transition-transform duration-1000 text-white font-bold"
+          >
+            <div
+              class="card__front absolute top-0 bottom-0 right-0 left-0 items-center justify-center"
+            >
+              <div class="w-full h-64 mb-4 px-4 pt-4">
+                <img
+                  src="{{ product.image.url }}"
+                  alt="{{ product.name }}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <h3
+                class="font-['times-new-roman'] font-bold text-[#3D3D3D] px-4 text-[26px] mb-4 uppercase"
+              >
+                {{ product.name }}
+              </h3>
+            </div>
+            <div
+              class="card__back absolute top-0 bottom-0 right-0 left-0 items-center justify-center bg-gradiant"
+            >
+              <p
+                class="text-white font-['times-new-roman'] font-semibold text-[24px] pt-3 px-3"
+              >
+                {{ product.name }}
+              </p>
+              <p class="text-white text-[18px] py-2 font-medium px-3">
+                {% if product.cas_number %}CAS {{ product.cas_number }}, {% endif %}{{ product.industry }}
+              </p>
+              <p class="font-light text-[20px] text-white p-3">
+                {{ product.description|truncatewords:25 }}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="pt-10 border border-[#00000033] border-t-0">
+          <button onclick="openModal()" class="w-full">
+            <div
+              class="w-full flex items-center justify-between transition-all cartText"
+            >
+              <p>Get Info</p>
+              <img
+                src="{% static 'assets/industries/arrow.png' %}"
+                alt=""
+                class="ml-2 h-3 w-10"
+              />
+            </div>
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Brand Collaborations Slider -->
+<section class="py-12 mb-20" data-aos="fade-up" data-aos-duration="800">
+  <div class="container mx-auto px-4 mt-12">
+    <h3
+      class="mb-8 text-[#004B22] font-[Times New Roman] font-semibold text-center sm:text-[56px] text-[40px] leading-[120%] line-height[140%]"
+    >
+      Our Delighted Clients
+    </h3>
+    <p
+      class="mb-12 text-[#4E4E4ECC] font-semibold text-center sm:text-[20px] text-[16px] leading-[120%]"
+    >
+      We're Grateful To Work With Brands That Trust Us To Deliver Excellence
+      Every Day.
+    </p>
+    <div class="swiper brand-swiper my-20">
+      <div class="swiper-wrapper">
+        {% for client in clients %}
+        <div class="swiper-slide">
+          <div class="flex items-center justify-center">
+            <img
+              src="{{ client.logo.url }}"
+              alt="{{ client.name }}"
+              class="h-[210px] object-contain"
+            />
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="pt-16">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <div class="md:col-span-5 bg-gradiant">
+        <div class="p-8 h-full md:pl-12">
+          <h2
+            class="text-4xl font-bold text-white font-[Times New Roman] mb-6"
+          >
+            About Us
+          </h2>
+          <p class="text-lg text-black/80 leading-relaxed">
+            Silk City Associates (SCA) has established itself as a prominent
+            supplier of quality raw materials from Asia and Europe for
+            different industries like glass, ceramics, paints, cables, and
+            adhesives and foams through its' presence in the local and
+            international market since 2012, while also offering solutions
+            that cater to other industries. With a vast network of
+            suppliers, our team works tirelessly to enhance operational
+            efficiency in business processes. We provide sustainable
+            solutions with competitive pricing, while adopting strict
+            quality control measures to meet our customers' needs.
+          </p>
+          <button class="btn-gradiant mt-6 py-3 px-8">Explore More</button>
+        </div>
+      </div>
+      <div class="md:col-span-4">
+        <img src="{% static 'assets/about/01.png' %}" alt="" class="w-full h-[50%] m-1" />
+        <img src="{% static 'assets/about/02.png' %}" alt="" class="w-full h-[50%] m-1" />
+      </div>
+      <div class="md:col-span-3">
+        <img src="{% static 'assets/about/03.png' %}" alt="" class="w-full h-auto" />
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const textElement = document.getElementById("animated-text");
+  const texts = [
+    "Industrial Chemicals",
+    "Raw Materials",
+    "Food Additives",
+    "Raw Materials",
+  ];
+
+  let index = 0;
+
+  function changeText() {
+    textElement.style.animation = "slideOut 1s ease-in-out forwards";
+
+    setTimeout(() => {
+      index = (index + 1) % texts.length;
+      textElement.textContent = texts[index];
+
+      textElement.style.animation = "slideIn 1s ease-in-out forwards";
+    }, 1000);
+  }
+
+  setInterval(changeText, 3000);
+
+  // Init Brand Swiper
+  const brandSwiper = new Swiper(".brand-swiper", {
+    loop: true,
+    speed: 500,
+    spaceBetween: 30,
+    autoplay: {
+      delay: 1500,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+    allowTouchMove: true,
+    grabCursor: true,
+    breakpoints: {
+      320: { slidesPerView: 2 },
+      640: { slidesPerView: 3 },
+      1024: { slidesPerView: 4 },
+      1280: { slidesPerView: 5 },
+    },
+  });
+</script>
+{% endblock %}

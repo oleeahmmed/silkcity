@@ -1,0 +1,192 @@
+{% extends 'silkcity/base.html' %}
+{% load static %}
+
+{% block title %}Our Products | Silk City Associates{% endblock %}
+
+{% block content %}
+<!-- Products Banner -->
+<section
+  class="relative w-full min-h-[60vh] lg:h-[1000px] bg-cover bg-center"
+  style="background-image: url('{% static 'assets/product/bg.png' %}')"
+  aria-label="Our Products Banner"
+>
+  <div class="absolute inset-0 flex items-center justify-center px-4">
+    <h1
+      class="text-white font-['times-new-roman font-bold text-center leading-tight text-[40px] sm:text-[56px] md:text-[72px] lg:text-[86px]"
+    >
+      Our Products
+    </h1>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="py-16">
+  <div class="container mx-auto px-4">
+    <!-- Search and Filter -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <!-- Search Field -->
+      <div class="md:col-span-9">
+        <form action="{% url 'silkcity:products' %}" method="get">
+          <div class="relative">
+            <input
+              type="text"
+              name="search"
+              value="{{ request.GET.search }}"
+              class="w-full p-3 bg-[#F8F8F8] border border-[#0000001A] pl-10"
+              placeholder="Search for products..."
+            />
+            <span class="absolute left-3 top-3 text-[#4E4E4E]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Category Dropdown -->
+      <div class="md:col-span-3">
+        <form action="{% url 'silkcity:products' %}" method="get">
+          <select
+            name="category"
+            class="w-full p-3 bg-[#F8F8F8] border border-[#0000001A]"
+            onchange="this.form.submit()"
+          >
+            <option value="">All Products</option>
+            {% for category in categories %}
+            <option value="{{ category }}" {% if request.GET.category == category %}selected{% endif %}>
+              {{ category }}
+            </option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-12"
+    >
+      {% for product in products %}
+      <div class="relative">
+        <div
+          class="card group border border-[#00000033] bg-[#FBFBFB]overflow-hidden transition-all duration-300 hover:gradian hover:p-0"
+        >
+          <div
+            class="card__content relative transition-transform duration-1000 text-white font-bold"
+          >
+            <div
+              class="card__front absolute top-0 bottom-0 right-0 left-0 items-center justify-center"
+            >
+              <div class="w-full h-64 mb-4 px-4 pt-4">
+                <img
+                  src="{{ product.image.url }}"
+                  alt="{{ product.name }}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <h3
+                class="font-['times-new-roman'] font-bold text-[#3D3D3D] px-4 text-[26px] mb-4 uppercase"
+              >
+                {{ product.name }}
+              </h3>
+            </div>
+            <div
+              class="card__back absolute top-0 bottom-0 right-0 left-0 items-center justify-center bg-gradiant"
+            >
+              <p
+                class="text-white font-['times-new-roman'] font-semibold text-[24px] pt-3 px-3"
+              >
+                {{ product.name }}
+              </p>
+              <p class="text-white text-[18px] py-2 font-medium px-3">
+                {% if product.cas_number %}CAS {{ product.cas_number }}, {% endif %}{{ product.industry }}
+              </p>
+              <p class="font-light text-[20px] text-white p-3">
+                {{ product.description|truncatewords:25 }}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="pt-10 border border-[#00000033] border-t-0">
+          <button onclick="openModal()" class="w-full">
+            <div
+              class="w-full flex items-center justify-between transition-all cartText"
+            >
+              <p>Get Info</p>
+              <img
+                src="{% static 'assets/industries/arrow.png' %}"
+                alt=""
+                class="ml-2 h-3 w-10"
+              />
+            </div>
+          </button>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-span-full text-center py-12">
+        <p class="text-2xl text-gray-500">No products found.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div class="flex justify-center mt-12 space-x-2">
+      {% if page_obj.has_previous %}
+      <a
+        href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}"
+        class="px-4 py-2 bg-[#F8F8F8] border border-[#0000001A] hover:bg-gray-200"
+      >
+        First
+      </a>
+      <a
+        href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}"
+        class="px-4 py-2 bg-[#F8F8F8] border border-[#0000001A] hover:bg-gray-200"
+      >
+        Previous
+      </a>
+      {% endif %}
+
+      <span class="px-4 py-2 bg-[#F8F8F8] border border-[#0000001A]">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      </span>
+
+      {% if page_obj.has_next %}
+      <a
+        href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}"
+        class="px-4 py-2 bg-[#F8F8F8] border border-[#0000001A] hover:bg-gray-200"
+      >
+        Next
+      </a>
+      <a
+        href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}"
+        class="px-4 py-2 bg-[#F8F8F8] border border-[#0000001A] hover:bg-gray-200"
+      >
+        Last
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Explore More Button -->
+    {% if not is_paginated or page_obj.has_next %}
+    <div class="text-center mt-20">
+      <a href="{% url 'silkcity:products' %}" class="btn-gradiant py-3 px-8 inline-block">
+        Explore More Products
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,153 @@
+<!-- modal area -->
+<!-- Modal -->
+<div
+  id="queryModal"
+  class="fixed inset-0 bg-[#00000066] backdrop-blur-sm hidden overflow-y-auto duration-300"
+  data-aos="fade-in"
+  data-aos-duration="800"
+>
+  <div
+    class="bg-[#00000066] flex relative justify-center items-center p-4 min-h-screen"
+  >
+    <div class="bg-white overflow-y-auto relative p-8 w-full max-w-2xl">
+      <!-- Modal Header -->
+      <h2
+        class="text-center text-4xl font-bold text-black font-['times-new-roman'] mb-8"
+      >
+        Send Us Your Query
+      </h2>
+
+      <!-- Modal Form -->
+      <form action="#" method="POST">
+        <!-- Full Name -->
+        <div class="mb-4">
+          <label
+            for="fullName"
+            class="block text-xl text-[#1D1D1D] font-medium"
+            >Full Name</label
+          >
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            class="w-full mt-2 p-3 bg-[#00000010] border border-black"
+            placeholder="John Doe"
+            required
+          />
+        </div>
+
+        <!-- Phone Number -->
+        <div class="mb-6">
+          <label
+            for="phone"
+            class="block text-xl text-[#1D1D1D] font-medium"
+            >Phone Number</label
+          >
+          <div class="flex">
+            <select
+              id="countryCode"
+              name="countryCode"
+              class="bg-[#00000010] border border-black mt-2 p-3 border-r-0"
+            >
+              <option value="BD">BD (+88)</option>
+              <!-- Add more countries as needed -->
+            </select>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="w-full mt-2 p-3 bg-[#00000010] border border-black border-l-0"
+              placeholder="+88 01642835664"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-6">
+          <label
+            for="email"
+            class="block text-xl text-[#1D1D1D] font-medium"
+            >Email</label
+          >
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="w-full mt-2 p-3 bg-[#00000010] border border-black"
+            placeholder="example@domain.com"
+            required
+          />
+        </div>
+
+        <!-- Subject -->
+        <div class="mb-6">
+          <label
+            for="subject"
+            class="block text-xl text-[#1D1D1D] font-medium"
+            >Subject</label
+          >
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            class="w-full mt-2 p-3 bg-[#00000010] border border-black"
+            placeholder="Subject of your query"
+            required
+          />
+        </div>
+
+        <!-- Comments -->
+        <div class="mb-6">
+          <label
+            for="comments"
+            class="block text-xl text-[#1D1D1D] font-medium"
+            >Comments</label
+          >
+          <textarea
+            id="comments"
+            name="comments"
+            class="w-full mt-2 p-3 bg-[#00000010] border border-black"
+            placeholder="Write your comments here..."
+            rows="4"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Privacy Policy -->
+        <div class="mb-6 flex items-center">
+          <input
+            type="checkbox"
+            id="privacy"
+            name="privacy"
+            class="mr-2"
+            required
+          />
+          <label for="privacy" class="text-lg text-[#1D1D1D] font-medium">
+            You agree to our
+            <a href="#" class="underline text-[#009C46]"
+              >friendly privacy policy</a
+            >.
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-center">
+          <button
+            type="submit"
+            class="w-full p-4 btn-gradiant text-white font-semibold"
+          >
+            Send message
+          </button>
+        </div>
+      </form>
+
+      <!-- Close Button -->
+      <div class="absolute top-4 right-4">
+        <button onclick="closeModal()" class="text-2xl text-[#4E4E4E]">
+          &times;
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
